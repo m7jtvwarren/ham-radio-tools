@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ham Radio Antenna &amp; Battery Calculator</title>
-  <!-- Load Tailwind CSS for responsive, modern styling -->
+  <title>UK Amateur Radio Training &amp; Reference Hub</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter font for crisp legibility -->
+  <!-- Inter & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -17,21 +17,12 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            shack: {
-              dark: '#0f172a',
-              panel: '#1e293b',
-              amber: '#f59e0b',
-              teal: '#0d9488',
-            }
           }
         }
       }
     }
   </script>
   <style>
-    /* Custom range slider styling for crisp radio-shack feel */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -64,125 +55,458 @@
       cursor: pointer;
       box-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 font-sans min-h-screen flex flex-col">
 
-  <!-- Top Header Bar -->
-  <header class="bg-slate-900 text-white border-b-4 border-amber-500 shadow-md">
-    <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <!-- Simple Inline SVG Radio Wave Icon -->
-        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
-          </svg>
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER & NAVIGATION                                               -->
+  <!-- ===================================================================== -->
+  <header class="bg-slate-900 text-white border-b-4 border-amber-500 shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 pt-4 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">UK Amateur Radio Training &amp; Reference Hub</h1>
+            <p class="text-xs text-slate-400">Ofcom-aligned tools, QSO prompt cards, syllabus quizzer &amp; field calculators</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Ham Radio Field Calculator</h1>
-          <p class="text-xs sm:text-sm text-slate-400">Antenna Length &amp; Portable Battery Runtime Estimator</p>
+        <div class="hidden md:flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>GitHub Pages Ready &bull; Offline Friendly</span>
         </div>
       </div>
 
-      <!-- Main View Toggle Tabs -->
-      <nav class="flex bg-slate-800 p-1 rounded-xl border border-slate-700 self-start sm:self-auto w-full sm:w-auto" aria-label="Calculator Tabs">
-        <button id="tab-antenna" type="button" onclick="switchTab('antenna')"
-          class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm">
-          Antenna Length
+      <!-- 6-Tab Navigation Switcher -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar pt-3" aria-label="Primary Tool Switcher">
+        <button id="nav-hub" type="button" onclick="switchMainTab('hub')"
+          class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow-sm">
+          1. Hub &amp; Printables
         </button>
-        <button id="tab-battery" type="button" onclick="switchTab('battery')"
-          class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
-          Battery Runtime
+        <button id="nav-callsign" type="button" onclick="switchMainTab('callsign')"
+          class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          2. UK Callsign Decoder
+        </button>
+        <button id="nav-quiz" type="button" onclick="switchMainTab('quiz')"
+          class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          3. Syllabus Quizzer
+        </button>
+        <button id="nav-coax" type="button" onclick="switchMainTab('coax')"
+          class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          4. Coax &amp; ERP/EIRP
+        </button>
+        <button id="nav-grid" type="button" onclick="switchMainTab('grid')"
+          class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          5. Grid &amp; Bearing
+        </button>
+        <button id="nav-field" type="button" onclick="switchMainTab('field')"
+          class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          6. Antenna &amp; Battery
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
 
-    <!-- ============================================================ -->
-    <!-- PANEL 1: ANTENNA LENGTH CALCULATOR                           -->
-    <!-- ============================================================ -->
-    <section id="panel-antenna" class="space-y-6">
+    <!-- =================================================================== -->
+    <!-- TAB 1: HUB & PRINTABLE DOWNLOADS                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-hub" class="tab-panel space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-400">Club &amp; Shack Operating Pack</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Printable Training Cards &amp; UK Reference Sheets</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Built to help new Foundation, Intermediate, and Full operators make confident contacts on air. Download or print the PDF cards below, or use the interactive calculators in the top bar.
+          </p>
+        </div>
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-xs text-slate-300 space-y-1.5 lg:max-w-xs shrink-0">
+          <p class="font-bold text-amber-400 uppercase tracking-wider">GitHub Pages Setup Tip</p>
+          <p>Place this <code class="font-mono text-white bg-slate-900 px-1.5 py-0.5 rounded">index.html</code> file and your exported PDFs in the root folder of your GitHub repository using the exact filenames listed on each card.</p>
+        </div>
+      </div>
+
+      <!-- Category 1: On-Air QSO & Operating Cards -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 px-1">On-Air QSO &amp; Operating Prompt Cards</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="printables-qso"></div>
+      </div>
+
+      <!-- Category 2: UK Reference, Club & Field Day Pack -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 px-1">UK Band Plans, Club Training &amp; Field Day Sheets</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="printables-uk"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: UK CALLSIGN & RSL DECODER                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-callsign" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input Card -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-bold text-slate-900">UK Callsign &amp; RSL Decoder</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Inspects Ofcom prefixes, licence tiers, and Regional Secondary Locators.</p>
+          </div>
 
-        <!-- Left Column: Controls -->
-        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-6">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-base font-bold text-slate-900">Antenna Parameters</h2>
-            <!-- Metric / Imperial Toggle -->
-            <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200">
-              <button id="unit-metric" type="button" onclick="setUnit('metric')"
-                class="px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-slate-900 text-white">
-                Metric
-              </button>
-              <button id="unit-imperial" type="button" onclick="setUnit('imperial')"
-                class="px-2.5 py-1 rounded-md text-xs font-bold transition-all text-slate-600 hover:text-slate-900">
-                Imperial
-              </button>
+          <div>
+            <label for="cs-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Enter UK Callsign</label>
+            <input id="cs-input" type="text" value="M7ABC" maxlength="12" oninput="decodeCallsign()"
+              placeholder="e.g. M7ABC, 2E0XYZ, GW4DEF"
+              class="w-full font-mono text-2xl font-bold uppercase text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-4 py-3 focus:border-amber-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Try Example Callsigns</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setCallsignExample('M7ABC')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">M7ABC</button>
+              <button type="button" onclick="setCallsignExample('2E0XYZ')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">2E0XYZ</button>
+              <button type="button" onclick="setCallsignExample('M8KDR')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">M8KDR</button>
+              <button type="button" onclick="setCallsignExample('GW4DEF')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">GW4DEF</button>
+              <button type="button" onclick="setCallsignExample('GM0GHI')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">GM0GHI</button>
+              <button type="button" onclick="setCallsignExample('MI6JKL')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">MI6JKL</button>
+              <button type="button" onclick="setCallsignExample('MD0MAN')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">MD0MAN</button>
+              <button type="button" onclick="setCallsignExample('GJ3JSY')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">GJ3JSY</button>
+              <button type="button" onclick="setCallsignExample('GU5GSY')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">GU5GSY</button>
+              <button type="button" onclick="setCallsignExample('GB2RS')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold text-slate-800">GB2RS</button>
             </div>
           </div>
 
-          <!-- Antenna Type Toggle -->
+          <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3.5 text-xs text-amber-950 leading-relaxed">
+            <strong>Ofcom RSL Rule:</strong> Under updated UK licence rules, Regional Secondary Locators (<code>E, M, W, I, D, J, U</code>) are optional for most callsigns—except legacy <strong>2_0 / 2_1</strong> Intermediate callsigns, which must always include the RSL.
+          </div>
+        </div>
+
+        <!-- Decoded Breakdown & Reference Table -->
+        <div class="lg:col-span-7 space-y-6">
+          <div id="cs-result-card" class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm border border-slate-800 space-y-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 overflow-x-auto">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">UK Regional Secondary Locators (RSL) Reference</h3>
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="py-2 px-3 rounded-tl-lg">RSL</th>
+                  <th class="py-2 px-3">UK Nation / Crown Dependency</th>
+                  <th class="py-2 px-3">DXCC Entity</th>
+                  <th class="py-2 px-3 rounded-tr-lg">Example</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="py-2 px-3 font-mono font-bold text-teal-700">E (or none)</td><td class="py-2 px-3">England</td><td class="py-2 px-3">England (G)</td><td class="py-2 px-3 font-mono">M7ABC / ME7ABC</td></tr>
+                <tr class="bg-slate-50"><td class="py-2 px-3 font-mono font-bold text-teal-700">M</td><td class="py-2 px-3">Scotland</td><td class="py-2 px-3">Scotland (GM)</td><td class="py-2 px-3 font-mono">MM7ABC / GM4XYZ</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-teal-700">W</td><td class="py-2 px-3">Wales</td><td class="py-2 px-3">Wales (GW)</td><td class="py-2 px-3 font-mono">MW0ABC / 2W0XYZ</td></tr>
+                <tr class="bg-slate-50"><td class="py-2 px-3 font-mono font-bold text-teal-700">I</td><td class="py-2 px-3">Northern Ireland</td><td class="py-2 px-3">Northern Ireland (GI)</td><td class="py-2 px-3 font-mono">MI0ABC / 2I0XYZ</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-teal-700">D</td><td class="py-2 px-3">Isle of Man</td><td class="py-2 px-3">Isle of Man (GD)</td><td class="py-2 px-3 font-mono">MD7ABC / GD0XYZ</td></tr>
+                <tr class="bg-slate-50"><td class="py-2 px-3 font-mono font-bold text-teal-700">J</td><td class="py-2 px-3">Jersey</td><td class="py-2 px-3">Jersey (GJ)</td><td class="py-2 px-3 font-mono">MJ0ABC / 2J0XYZ</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold text-teal-700">U</td><td class="py-2 px-3">Guernsey (incl. Alderney/Sark)</td><td class="py-2 px-3">Guernsey (GU)</td><td class="py-2 px-3 font-mono">MU7ABC / GU4XYZ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: UK FOUNDATION & INTERMEDIATE PRACTICE QUIZZER                -->
+    <!-- =================================================================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-6">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <!-- Quiz Header & Score Strip -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">RSGB Syllabus &amp; Ofcom Rules Practice</span>
+            <h2 class="text-xl font-extrabold mt-0.5">UK Foundation &amp; Intermediate Quizzer</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-700 text-center">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Score</div>
+              <div id="quiz-score" class="font-mono text-lg font-bold text-amber-400">0 / 0</div>
+            </div>
+            <button type="button" onclick="resetQuiz()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition-all">
+              Restart Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="quiz-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: UK COAX LOSS & ERP / EIRP CALCULATOR                         -->
+    <!-- =================================================================== -->
+    <section id="tab-coax" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Inputs -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-bold text-slate-900">UK Coax Loss &amp; ERP / EIRP Estimator</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Calculate feedline attenuation, power reaching your antenna, and ERP/EIRP for Ofcom licence &amp; EMF checks.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="coax-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Coax Cable Type</label>
+              <select id="coax-type" onchange="updateCoax()"
+                class="w-full text-sm font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-none">
+                <option value="rg58">RG-58 (Standard Thin 50Ω)</option>
+                <option value="rg213" selected>RG-213 (Heavy 50Ω)</option>
+                <option value="westflex">Westflex 103 (Low-Loss UK)</option>
+                <option value="hyperflex">Messi &amp; Paoloni Hyperflex 5</option>
+                <option value="lmr400">LMR-400 / Ultraflex 10</option>
+              </select>
+            </div>
+            <div>
+              <label for="coax-freq" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Operating Band / Freq</label>
+              <select id="coax-freq" onchange="updateCoax()"
+                class="w-full text-sm font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-none">
+                <option value="3.6">80m (3.6 MHz)</option>
+                <option value="7.1">40m (7.1 MHz)</option>
+                <option value="14.2" selected>20m (14.2 MHz)</option>
+                <option value="28.4">10m (28.4 MHz)</option>
+                <option value="50.2">6m (50.2 MHz)</option>
+                <option value="145.5">2m (145.5 MHz)</option>
+                <option value="433.5">70cm (433.5 MHz)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="coax-len" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Length (Metres)</label>
+              <input id="coax-len" type="number" min="1" max="200" step="1" value="20" oninput="updateCoax()"
+                class="w-full font-mono text-lg font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label for="coax-pwr" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">TX Power (Watts)</label>
+              <input id="coax-pwr" type="number" min="0.1" max="1000" step="1" value="25" oninput="updateCoax()"
+                class="w-full font-mono text-lg font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label for="coax-gain" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Ant. Gain (dBi)</label>
+              <input id="coax-gain" type="number" min="-10" max="25" step="0.5" value="2.15" oninput="updateCoax()"
+                class="w-full font-mono text-lg font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-none">
+              <p class="text-[10px] text-slate-400 mt-1">Half-wave dipole ≈ 2.15 dBi (0 dBd)</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
+            <p><strong class="text-slate-900">Ofcom UK Reminder:</strong></p>
+            <p>&bull; <strong>EIRP</strong> = Power at Antenna × Gain relative to isotropic (dBi). Ofcom EMF assessment applies above <strong>10 W EIRP</strong> (average power).</p>
+            <p>&bull; <strong>ERP</strong> = EIRP ÷ 1.64 (Gain relative to a half-wave dipole, dBd = dBi − 2.15). Used on bands like 70cm (430–432 MHz max 40 W ERP).</p>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Total Feedline Loss</p>
+              <p id="coax-loss-db" class="font-mono text-3xl font-bold mt-1">0.56 dB</p>
+              <p id="coax-eff-pct" class="text-xs text-slate-400 mt-1">88% power reaches antenna</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Power at Antenna</p>
+              <p id="coax-ant-watts" class="font-mono text-3xl font-bold text-slate-900 mt-1">22.0 W</p>
+              <p id="coax-lost-watts" class="text-xs text-slate-500 mt-1">3.0 W dissipated in coax</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Calculated EIRP</p>
+              <p id="coax-eirp" class="font-mono text-3xl font-bold text-slate-900 mt-1">36.0 W</p>
+              <p class="text-xs text-slate-400 mt-1">Isotropic reference (dBi)</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Calculated ERP</p>
+              <p id="coax-erp" class="font-mono text-3xl font-bold text-slate-900 mt-1">22.0 W</p>
+              <p class="text-xs text-slate-400 mt-1">Dipole reference (dBd)</p>
+            </div>
+          </div>
+
+          <div id="coax-emf-banner" class="rounded-2xl p-4 border text-xs sm:text-sm leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: MAIDENHEAD GRID SQUARE & UK BEARING FINDER                   -->
+    <!-- =================================================================== -->
+    <section id="tab-grid" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Station & Target Inputs -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-bold text-slate-900">Maidenhead Grid &amp; Beam Bearing Finder</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Convert coordinates to a 6-character Maidenhead locator and calculate great-circle distance &amp; heading.</p>
+          </div>
+
+          <!-- Your Station -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-teal-700">Your Station (Home / Portable)</label>
+              <select id="uk-city-preset" onchange="applyUkCityPreset()"
+                class="text-xs font-bold bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1 text-slate-800">
+                <option value="52.388,-2.249" selected>Kidderminster (IO82)</option>
+                <option value="51.507,-0.128">London (IO91)</option>
+                <option value="52.486,-1.890">Birmingham (IO92)</option>
+                <option value="53.480,-2.242">Manchester (IO83)</option>
+                <option value="55.953,-3.188">Edinburgh (IO85)</option>
+                <option value="51.481,-3.179">Cardiff (IO81)</option>
+                <option value="54.597,-5.930">Belfast (IO74)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="my-lat" class="block text-[11px] font-bold text-slate-500 mb-1">Latitude (°N)</label>
+                <input id="my-lat" type="number" step="0.001" value="52.388" oninput="updateGridAndBearing()"
+                  class="w-full font-mono text-base font-bold bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-none">
+              </div>
+              <div>
+                <label for="my-lon" class="block text-[11px] font-bold text-slate-500 mb-1">Longitude (°E / −°W)</label>
+                <input id="my-lon" type="number" step="0.001" value="-2.249" oninput="updateGridAndBearing()"
+                  class="w-full font-mono text-base font-bold bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-none">
+              </div>
+            </div>
+          </div>
+
+          <!-- Target DX / Repeater Locator -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <label for="target-grid" class="block text-xs font-bold uppercase tracking-wider text-amber-700">Target Station / DX Grid Locator</label>
+            <div class="flex gap-2">
+              <input id="target-grid" type="text" maxlength="6" value="FN31pr" oninput="updateGridAndBearing()"
+                placeholder="e.g. IO91wm, FN31pr, JN48"
+                class="flex-1 font-mono text-lg font-bold uppercase bg-slate-50 border-2 border-slate-300 rounded-xl px-3.5 py-2 focus:border-amber-500 focus:outline-none">
+              <button type="button" onclick="setTargetGrid('IO85ju')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold">IO85 (GM)</button>
+              <button type="button" onclick="setTargetGrid('FN31pr')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold">FN31 (US)</button>
+              <button type="button" onclick="setTargetGrid('QF56od')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-mono text-xs font-bold">QF56 (VK)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outputs -->
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <div class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Your Maidenhead Grid Locator</p>
+            <p id="my-grid-display" class="font-mono text-4xl sm:text-5xl font-bold mt-1 tracking-wider">IO82uj</p>
+            <p id="my-grid-sub" class="text-xs text-slate-400 mt-2">Field: IO &bull; Square: IO82 &bull; Subsquare: IO82uj</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Short-Path Bearing</p>
+              <p id="bearing-sp" class="font-mono text-3xl font-bold text-slate-900 mt-1">288°</p>
+              <p id="bearing-lp" class="text-xs text-slate-500 mt-1 font-mono">Long Path: 108°</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Great-Circle Distance</p>
+              <p id="dist-km" class="font-mono text-3xl font-bold text-slate-900 mt-1">5,412 km</p>
+              <p id="dist-mi" class="text-xs text-slate-500 mt-1 font-mono">3,363 miles</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm text-xs text-slate-600 leading-relaxed">
+            <strong>Tip for UK VHF/UHF Contests:</strong> RSGB UK Activity Contests (UKAC) on 2m, 70cm, and 6m exchange your <strong>6-character Maidenhead locator</strong> (e.g., <code class="font-mono font-bold text-slate-900">IO82uj</code>) alongside your signal report and serial number.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: ANTENNA & BATTERY CALCULATOR                                 -->
+    <!-- =================================================================== -->
+    <section id="tab-field" class="tab-panel hidden space-y-6">
+      <!-- Sub-mode toggle -->
+      <div class="flex items-center justify-between bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 px-2">Field Calculator Mode</span>
+        <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button id="sub-antenna" type="button" onclick="switchSubField('antenna')"
+            class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-900 text-amber-400">
+            Antenna Length
+          </button>
+          <button id="sub-battery" type="button" onclick="switchSubField('battery')"
+            class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            Battery Runtime
+          </button>
+        </div>
+      </div>
+
+      <!-- ANTENNA LENGTH SUB-PANEL -->
+      <div id="subpanel-antenna" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">Antenna Parameters</h2>
+            <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200">
+              <button id="unit-metric" type="button" onclick="setUnit('metric')"
+                class="px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-slate-900 text-white">Metric</button>
+              <button id="unit-imperial" type="button" onclick="setUnit('imperial')"
+                class="px-2.5 py-1 rounded-md text-xs font-bold transition-all text-slate-600 hover:text-slate-900">Imperial</button>
+            </div>
+          </div>
+
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Antenna Type</label>
             <div class="grid grid-cols-2 gap-2">
               <button id="type-dipole" type="button" onclick="setAntennaType('dipole')"
-                class="px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-all border-teal-600 bg-teal-50 text-teal-900">
-                Half-Wave Dipole
-              </button>
+                class="px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-all border-teal-600 bg-teal-50 text-teal-900">Half-Wave Dipole</button>
               <button id="type-vertical" type="button" onclick="setAntennaType('vertical')"
-                class="px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300">
-                ¼-Wave Vertical
-              </button>
+                class="px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300">¼-Wave Vertical</button>
             </div>
           </div>
 
-          <!-- Frequency Input -->
           <div>
-            <label for="freq-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              Target Frequency (MHz)
-            </label>
+            <label for="freq-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Frequency (MHz)</label>
             <div class="relative">
-              <input id="freq-input" type="number" step="0.01" min="1" max="1500" value="14.20"
-                oninput="updateAntenna()"
-                class="w-full font-mono text-2xl font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-4 py-2.5 pr-16 focus:border-amber-500 focus:ring-0 focus:outline-none">
+              <input id="freq-input" type="number" step="0.01" min="1" max="1500" value="14.20" oninput="updateAntenna()"
+                class="w-full font-mono text-2xl font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-4 py-2.5 pr-16 focus:border-amber-500 focus:outline-none">
               <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">MHz</span>
             </div>
           </div>
 
-          <!-- Quick-Select Band Buttons -->
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Quick-Select Bands</label>
-            <div id="band-buttons" class="grid grid-cols-5 gap-1.5">
-              <!-- Populated dynamically via JS for clean active state -->
-            </div>
+            <div id="band-buttons" class="grid grid-cols-5 gap-1.5"></div>
           </div>
 
-          <!-- Velocity Factor / End-Effect Slider -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label for="vf-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Velocity Factor / End Effect
-              </label>
-              <span id="vf-display" class="font-mono text-sm font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200">
-                0.95
-              </span>
+              <label for="vf-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">Velocity Factor / End Effect</label>
+              <span id="vf-display" class="font-mono text-sm font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200">0.95</span>
             </div>
-            <input id="vf-slider" type="range" min="0.80" max="1.00" step="0.01" value="0.95"
-              oninput="updateAntenna()" class="w-full">
+            <input id="vf-slider" type="range" min="0.80" max="1.00" step="0.01" value="0.95" oninput="updateAntenna()" class="w-full">
             <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-medium">
-              <span>0.80 (Insulated / Thick)</span>
+              <span>0.80 (Insulated)</span>
               <span>0.95 (Std Wire)</span>
               <span>1.00 (Free Space)</span>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Results & Live SVG Diagram -->
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <!-- Numeric Readout Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm border border-slate-800">
               <p id="primary-label" class="text-xs font-bold uppercase tracking-wider text-amber-400">Total Dipole Length</p>
@@ -196,64 +520,41 @@
             </div>
           </div>
 
-          <!-- Dynamic SVG Antenna Diagram Card -->
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex-1 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-sm font-bold text-slate-900">Live Antenna Diagram</h3>
-              <span id="diagram-badge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                λ/2 @ 14.20 MHz
-              </span>
+              <span id="diagram-badge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">λ/2 @ 14.20 MHz</span>
             </div>
-
-            <!-- Responsive SVG container -->
             <div class="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 flex items-center justify-center">
               <svg id="antenna-svg" viewBox="0 0 600 220" class="w-full h-auto max-h-60" role="img" aria-label="Dynamic antenna diagram"></svg>
             </div>
-
-            <!-- Practical Cutting Tip -->
-            <div class="mt-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
-              <strong class="font-bold">Practical Cutting Tip:</strong> Always cut your wire <strong class="underline decoration-amber-400">3–5% longer</strong> than calculated (especially on HF) and fold back the ends at the insulators to trim for lowest SWR. Nearby trees, buildings, and height above ground will lower the resonant frequency.
+            <div class="mt-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3.5 text-xs text-amber-950 leading-relaxed">
+              <strong>Cutting Tip:</strong> Cut wire <strong>3–5% longer</strong> than calculated and fold back ends at the insulators to trim for lowest SWR.
             </div>
           </div>
         </div>
-
       </div>
-    </section>
 
-    <!-- ============================================================ -->
-    <!-- PANEL 2: PORTABLE BATTERY RUNTIME ESTIMATOR                  -->
-    <!-- ============================================================ -->
-    <section id="panel-battery" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-        <!-- Left Column: Rig Presets & Sliders -->
+      <!-- BATTERY RUNTIME SUB-PANEL -->
+      <div id="subpanel-battery" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
           <div class="border-b border-slate-100 pb-3">
             <h2 class="text-base font-bold text-slate-900">Portable Rig &amp; Battery Setup</h2>
           </div>
 
-          <!-- Quick Rig Presets -->
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Transceiver Presets</label>
-            <div id="rig-presets" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              <!-- Populated dynamically via JS -->
-            </div>
+            <div id="rig-presets" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
           </div>
 
-          <!-- Battery Capacity & Chemistry -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="bat-ah" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Battery Capacity (Ah)
-              </label>
-              <input id="bat-ah" type="number" min="0.5" max="200" step="0.5" value="12"
-                oninput="updateBattery()"
+              <label for="bat-ah" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Battery Capacity (Ah)</label>
+              <input id="bat-ah" type="number" min="0.5" max="200" step="0.5" value="12" oninput="updateBattery()"
                 class="w-full font-mono text-xl font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-3.5 py-2 focus:border-amber-500 focus:outline-none">
             </div>
             <div>
-              <label for="bat-chem" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Chemistry (Usable %)
-              </label>
+              <label for="bat-chem" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Chemistry (Usable %)</label>
               <select id="bat-chem" onchange="updateBattery()"
                 class="w-full text-sm font-bold text-slate-900 bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2.5 focus:border-amber-500 focus:outline-none">
                 <option value="0.90" selected>LiFePO4 (90% usable)</option>
@@ -263,117 +564,594 @@
             </div>
           </div>
 
-          <!-- TX & RX Current Draw Sliders -->
           <div class="space-y-4 pt-1">
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="tx-amps" class="text-xs font-bold uppercase tracking-wider text-slate-500">TX Current Draw</label>
                 <span id="tx-amps-display" class="font-mono text-sm font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">2.5 A</span>
               </div>
-              <input id="tx-amps" type="range" min="0.2" max="25" step="0.1" value="2.5"
-                oninput="onManualCurrentChange()" class="w-full">
+              <input id="tx-amps" type="range" min="0.2" max="25" step="0.1" value="2.5" oninput="onManualCurrentChange()" class="w-full">
             </div>
-
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="rx-amps" class="text-xs font-bold uppercase tracking-wider text-slate-500">RX Current Draw</label>
                 <span id="rx-amps-display" class="font-mono text-sm font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">0.35 A</span>
               </div>
-              <input id="rx-amps" type="range" min="0.05" max="3.0" step="0.05" value="0.35"
-                oninput="onManualCurrentChange()" class="w-full">
+              <input id="rx-amps" type="range" min="0.05" max="3.0" step="0.05" value="0.35" oninput="onManualCurrentChange()" class="w-full">
             </div>
-
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label for="duty-cycle" class="text-xs font-bold uppercase tracking-wider text-slate-500">Transmit Duty Cycle</label>
                 <span id="duty-display" class="font-mono text-sm font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-300">20% TX / 80% RX</span>
               </div>
-              <input id="duty-cycle" type="range" min="5" max="90" step="5" value="20"
-                oninput="updateBattery()" class="w-full">
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-medium">
-                <span>10% (Listening)</span>
-                <span>20% (SSB / CW Casual)</span>
-                <span>50% (FT8 / Digital)</span>
-              </div>
+              <input id="duty-cycle" type="range" min="5" max="90" step="5" value="20" oninput="updateBattery()" class="w-full">
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Runtime Outputs & Power Split Bar -->
         <div class="lg:col-span-6 flex flex-col gap-6">
-          <!-- Main Estimated Runtime Card -->
           <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm border border-slate-800">
             <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Estimated Operating Runtime</p>
-            <div class="flex items-baseline gap-3 mt-1">
-              <p id="runtime-display" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight">13h 51m</p>
-            </div>
-            <p id="runtime-note" class="text-xs text-slate-400 mt-2">
-              Based on safe usable capacity to protect battery health.
-            </p>
+            <p id="runtime-display" class="font-mono text-4xl sm:text-5xl font-bold mt-1 tracking-tight">13h 51m</p>
+            <p class="text-xs text-slate-400 mt-2">Based on safe usable capacity to protect battery health.</p>
           </div>
 
-          <!-- Secondary Metrics Grid -->
           <div class="grid grid-cols-2 gap-4">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
               <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Average Current</p>
               <p id="avg-amps-display" class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0.78 A</p>
               <p class="text-xs text-slate-400 mt-1">Combined TX + RX load</p>
             </div>
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
               <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Usable Capacity</p>
               <p id="usable-ah-display" class="font-mono text-2xl sm:text-3xl font-bold text-teal-700 mt-1">10.8 Ah</p>
               <p id="usable-pct-note" class="text-xs text-slate-400 mt-1">90% of 12 Ah nominal</p>
             </div>
           </div>
 
-          <!-- TX vs RX Power Consumption Split Bar -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex-1 flex flex-col justify-center">
             <h3 class="text-sm font-bold text-slate-900 mb-3">TX vs. RX Energy Consumption Split</h3>
             <div class="w-full h-7 bg-slate-100 rounded-full overflow-hidden flex border border-slate-200">
-              <div id="bar-tx" class="bg-amber-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-slate-950" style="width: 64%;">
-                64%
-              </div>
-              <div id="bar-rx" class="bg-teal-600 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white" style="width: 36%;">
-                36%
-              </div>
+              <div id="bar-tx" class="bg-amber-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-slate-950" style="width: 64%;">64%</div>
+              <div id="bar-rx" class="bg-teal-600 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white" style="width: 36%;">36%</div>
             </div>
             <div class="flex justify-between items-center mt-3 text-xs font-medium">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span>
-                <span class="text-slate-700">Transmit: <strong id="split-tx-text" class="font-mono">0.50 A avg (64%)</strong></span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-sm bg-teal-600 inline-block"></span>
-                <span class="text-slate-700">Receive: <strong id="split-rx-text" class="font-mono">0.28 A avg (36%)</strong></span>
-              </div>
+              <span class="text-slate-700">TX: <strong id="split-tx-text" class="font-mono">0.50 A avg (64%)</strong></span>
+              <span class="text-slate-700">RX: <strong id="split-rx-text" class="font-mono">0.28 A avg (36%)</strong></span>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
   </main>
 
-  <footer class="max-w-5xl w-full mx-auto px-4 py-4 text-center text-xs text-slate-400">
-    All calculations run locally in your browser &bull; Built for portable &amp; shack operating (73!)
+  <footer class="max-w-6xl w-full mx-auto px-4 py-5 border-t border-slate-200 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+    <span>UK Amateur Radio Training &amp; Reference Hub &bull; Always verify band edges with the latest RSGB Band Plan &amp; Ofcom Licence Terms.</span>
+    <span class="font-mono font-bold text-slate-600">73!</span>
   </footer>
 
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // STATE & DATA DEFINITIONS
+    // 1. TAB 1: PRINTABLE DOWNLOADS HUB DATA
+    // =========================================================================
+    const QSO_PRINTABLES = [
+      {
+        title: 'Voice QSO Training Cards',
+        badge: '5" × 3" Index Cards',
+        file: 'voice_training_qso_cards.pdf',
+        desc: 'Four cut-out prompt cards covering Standard CQ, Joining a Net, Weak Signal/QRM, and POTA/SOTA portable contacts.'
+      },
+      {
+        title: 'CW (Morse) QSO Training Cards',
+        badge: 'Morse & Prosigns',
+        file: 'cw_training_qso_cards.pdf',
+        desc: 'Structured Morse code QSO cards covering CQ exchanges, QSB/QRM repeats, portable activations, and daily head-copy drills.'
+      },
+      {
+        title: 'NATO Phonetics, RST & Q-Codes',
+        badge: 'Shack Desk Sheet',
+        file: 'phonetics_rst_qcodes_card.pdf',
+        desc: 'Full ITU/NATO phonetic alphabet table, honest 1–5 / 1–9 RST signal report definitions, and essential Q-codes.'
+      },
+      {
+        title: 'Net Control & Traffic Script Cards',
+        badge: 'Nets & RAYNET',
+        file: 'net_control_traffic_cards.pdf',
+        desc: 'Companion prompt scripts for running a directed net as Net Control Station and passing formal traffic by precedence.'
+      },
+      {
+        title: 'Portable POTA / SOTA Go-Kit Checklist',
+        badge: 'Field Packing',
+        file: 'portable_gokit_checklist.pdf',
+        desc: 'Pre-departure checklist covering transceiver, LiFePO4 power, antennas, masts, coax adapters, and waterproof logging.'
+      },
+      {
+        title: 'Printable QSO Logbook Sheet',
+        badge: 'Landscape A4',
+        file: 'printable_qso_log_sheet.pdf',
+        desc: 'Clean paper logbook template with columns for UTC date/time, band, mode, callsign, RST sent/received, and park/summit refs.'
+      }
+    ];
+
+    const UK_PRINTABLES = [
+      {
+        title: 'UK Band Plans & Licence Limits Card',
+        badge: 'Ofcom UK Rules',
+        file: 'uk_band_plans_licence_card.pdf',
+        desc: 'Power limits for Foundation (25W), Intermediate (100W), and Full (1000W), UK calling frequencies, and Regional Secondary Locators.'
+      },
+      {
+        title: '"Just Passed Foundation!" Welcome Pack',
+        badge: 'New Licensee Guide',
+        file: 'just_passed_foundation_pack.pdf',
+        desc: 'Step-by-step Day 1 checklist for applying for your Ofcom callsign, programming local repeaters, and making your first QSO.'
+      },
+      {
+        title: 'Field Day & Club Risk Assessment',
+        badge: 'Club Events',
+        file: 'field_day_risk_assessment.pdf',
+        desc: 'Fillable safety template covering mast/guy-rope visibility, battery handling, public RF/EMF exclusion zones, and weather prep.'
+      },
+      {
+        title: 'Local Repeater & Simplex Card',
+        badge: '2m / 70cm Grid',
+        file: 'local_repeater_simplex_card.pdf',
+        desc: 'Customizable shack card for local 2m and 70cm repeaters (output, offset, CTCSS tone) alongside standard FM simplex channels.'
+      }
+    ];
+
+    function renderPrintables() {
+      const renderCard = (item) => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-slate-300 transition-all">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${item.badge}</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 leading-snug">${item.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <code class="text-[11px] font-mono text-slate-500 truncate" title="${item.file}">${item.file}</code>
+            <a href="./${item.file}" target="_blank" rel="noopener"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-bold transition-all">
+              <span>Open PDF</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      `;
+      document.getElementById('printables-qso').innerHTML = QSO_PRINTABLES.map(renderCard).join('');
+      document.getElementById('printables-uk').innerHTML = UK_PRINTABLES.map(renderCard).join('');
+    }
+
+    // =========================================================================
+    // MAIN TOP NAVIGATION SWITCHER
+    // =========================================================================
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800';
+      });
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      activeBtn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow-sm';
+    }
+
+    // =========================================================================
+    // 2. TAB 2: UK CALLSIGN & RSL DECODER
+    // =========================================================================
+    const RSL_MAP = {
+      'E': { nation: 'England', dxcc: 'England (G)', note: 'Optional RSL for England (e.g., M7ABC or ME7ABC).' },
+      'M': { nation: 'Scotland', dxcc: 'Scotland (GM)', note: 'Indicates station is operating from Scotland.' },
+      'W': { nation: 'Wales', dxcc: 'Wales (GW)', note: 'Indicates station is operating from Wales.' },
+      'I': { nation: 'Northern Ireland', dxcc: 'Northern Ireland (GI)', note: 'Indicates station is operating from Northern Ireland.' },
+      'D': { nation: 'Isle of Man', dxcc: 'Isle of Man (GD)', note: 'Crown Dependency: Isle of Man.' },
+      'J': { nation: 'Jersey', dxcc: 'Jersey (GJ)', note: 'Crown Dependency: Bailiwick of Jersey.' },
+      'U': { nation: 'Guernsey', dxcc: 'Guernsey (GU)', note: 'Crown Dependency: Bailiwick of Guernsey (incl. Alderney & Sark).' }
+    };
+
+    function setCallsignExample(cs) {
+      document.getElementById('cs-input').value = cs;
+      decodeCallsign();
+    }
+
+    function decodeCallsign() {
+      const raw = (document.getElementById('cs-input').value || '').trim().toUpperCase().replace(/[^A-Z0-9\/]/g, '');
+      const baseCall = raw.split('/')[0];
+      const suffixPart = raw.includes('/') ? raw.split('/').slice(1).join('/') : null;
+      const container = document.getElementById('cs-result-card');
+
+      if (!baseCall || baseCall.length < 4) {
+        container.innerHTML = `<p class="text-sm text-slate-400">Type a valid UK callsign (e.g., <span class="font-mono text-amber-400">M7ABC</span> or <span class="font-mono text-amber-400">GW4DEF</span>) to decode its licence tier and location.</p>`;
+        return;
+      }
+
+      let tier = 'Unknown / Non-UK Format';
+      let maxPower = 'Check licence schedule';
+      let rslChar = null;
+      let structureNote = '';
+
+      // Match UK Callsign Patterns
+      // 1. Legacy Intermediate: 2 + [E,M,W,I,D,J,U] + [0,1] + 2-3 letters
+      const m2 = baseCall.match(/^2([EMWIDJU])([01])([A-Z]{2,3})$/);
+      // 2. M-series (Foundation M3/M6/M7, Intermediate M8/M9, Full M0/M1/M5, Club MX): M + optional RSL + digit + 2-3 letters
+      const mM = baseCall.match(/^M([EMWIDJU])?([01356789])([A-Z]{2,3})$/);
+      // 3. G-series (Full G0-G8, Club GX): G + optional RSL + digit + 2-3 letters
+      const mG = baseCall.match(/^G([EMWIDJU])?([0-8])([A-Z]{2,3})$/);
+      // 4. Special Event / Contest / Beacon: GB + digit + 1-3 letters
+      const mGB = baseCall.match(/^GB([0-9])([A-Z]{1,3})$/);
+      // 5. Club Callsigns: GX or MX + optional RSL + digit + 2-3 letters
+      const mClub = baseCall.match(/^([GM])X([EMWIDJU])?([0-9])([A-Z]{2,3})$/);
+
+      if (mGB) {
+        tier = 'Special Event / Repeater / Beacon (GB)';
+        maxPower = 'As specified on Notice of Variation (NoV)';
+        rslChar = null;
+        structureNote = `Prefix GB${mGB[1]} is reserved for Special Event stations, repeaters (e.g., GB3), beacons, or RSGB news (GB2RS).`;
+      } else if (mClub) {
+        tier = 'UK Club Station (Full Privileges)';
+        maxPower = 'Up to 1,000 W PEP (Full Licence limits)';
+        rslChar = mClub[2] || 'E';
+        structureNote = `Prefix ${mClub[1]}X designates a licensed amateur radio club station.`;
+      } else if (m2) {
+        tier = 'Intermediate Licence (Legacy 2-Series)';
+        maxPower = '100 W PEP on most primary bands';
+        rslChar = m2[1];
+        structureNote = `Legacy 2-series Intermediate callsign (${m2[0]}). Must always retain the Regional Secondary Locator (${m2[1]}).`;
+      } else if (mM) {
+        const digit = mM[2];
+        rslChar = mM[1] || 'E';
+        if (['3', '6', '7'].includes(digit)) {
+          tier = 'Foundation Licence';
+          maxPower = '25 W PEP maximum across permitted bands';
+          structureNote = `M${digit} series indicates a UK Foundation licence holder.`;
+        } else if (['8', '9'].includes(digit)) {
+          tier = 'Intermediate Licence (New M8/M9 Series)';
+          maxPower = '100 W PEP on most primary bands';
+          structureNote = `M${digit} series indicates a UK Intermediate licence issued under modern Ofcom rules.`;
+        } else {
+          tier = 'Full Licence (M0 / M1 / M5 Series)';
+          maxPower = 'Up to 1,000 W PEP on primary HF/VHF bands';
+          structureNote = `M${digit} series indicates a UK Full amateur radio licence.`;
+        }
+      } else if (mG) {
+        rslChar = mG[1] || 'E';
+        tier = 'Full Licence (Classic G-Series)';
+        maxPower = 'Up to 1,000 W PEP on primary HF/VHF bands';
+        structureNote = `G${mG[2]} series indicates a UK Full amateur radio licence.`;
+      } else {
+        structureNote = 'Does not match a standard UK Ofcom personal, club, or GB callsign format.';
+      }
+
+      const rslInfo = rslChar ? RSL_MAP[rslChar] : null;
+      const portableNote = suffixPart
+        ? `<div class="mt-3 pt-3 border-t border-slate-800 text-xs text-amber-300 font-mono">Operating Suffix Detected: /${suffixPart} (${suffixPart === 'P' ? 'Portable' : suffixPart === 'M' ? 'Mobile' : suffixPart === 'A' ? 'Alternative Address' : suffixPart === 'MM' ? 'Maritime Mobile' : 'Secondary Locator / Modifier'})</div>`
+        : '';
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Decoded Callsign</p>
+            <p class="font-mono text-3xl sm:text-4xl font-extrabold tracking-wide mt-0.5">${raw}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40">${tier}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-800/70 rounded-xl p-3.5 border border-slate-700">
+            <div class="text-xs uppercase tracking-wider text-slate-400 font-bold">Nation / DXCC Entity</div>
+            <div class="text-base font-bold text-white mt-1">${rslInfo ? `${rslInfo.nation} — ${rslInfo.dxcc}` : 'UK National / Special'}</div>
+            <div class="text-xs text-slate-400 mt-1">${rslInfo ? rslInfo.note : 'No geographic RSL applied.'}</div>
+          </div>
+          <div class="bg-slate-800/70 rounded-xl p-3.5 border border-slate-700">
+            <div class="text-xs uppercase tracking-wider text-slate-400 font-bold">Permitted Max Power</div>
+            <div class="text-base font-bold text-amber-400 mt-1">${maxPower}</div>
+            <div class="text-xs text-slate-400 mt-1">${structureNote}</div>
+          </div>
+        </div>
+        ${portableNote}
+      `;
+    }
+
+    // =========================================================================
+    // 3. TAB 3: UK FOUNDATION & INTERMEDIATE PRACTICE QUIZZER
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        level: 'Foundation & Ofcom Rules',
+        q: 'What is the maximum transmitter peak envelope power (PEP) permitted for a UK Foundation licence holder on the 40m and 20m bands?',
+        options: ['10 Watts PEP', '25 Watts PEP', '50 Watts PEP', '100 Watts PEP'],
+        answer: 1,
+        explain: 'Under updated UK Ofcom licence terms, Foundation licence holders may transmit up to 25 Watts PEP on most allocated bands (increased from the older 10 W limit).'
+      },
+      {
+        level: 'UK Operating & RSLs',
+        q: 'An operator with the callsign M7XYZ travels from England to operate portable from a hilltop in Wales. Which callsign may they legally use?',
+        options: ['MW7XYZ/P (or M7XYZ/P)', 'GW7XYZ/P only', '2W0XYZ/P', 'MM7XYZ/P'],
+        answer: 0,
+        explain: 'The Regional Secondary Locator (RSL) for Wales is W (MW7XYZ). Under current Ofcom rules, using the RSL is optional for M7 callsigns, so either MW7XYZ/P or M7XYZ/P is permitted.'
+      },
+      {
+        level: 'Band Plans & Calling',
+        q: 'Which frequency is the standard UK 2-metre FM simplex calling channel?',
+        options: ['144.300 MHz', '145.500 MHz', '433.500 MHz', '145.800 MHz'],
+        answer: 1,
+        explain: '145.500 MHz (channel S20) is the UK 2m FM calling channel. Once contact is established, operators should QSY to a working simplex channel (such as 145.525 or 145.550 MHz).'
+      },
+      {
+        level: 'Intermediate & Safety',
+        q: 'Above what average Effective Isotropic Radiated Power (EIRP) threshold must a UK amateur radio station hold an Ofcom EMF compliance assessment?',
+        options: ['1 Watt EIRP', '5 Watts EIRP', '10 Watts EIRP', '100 Watts EIRP'],
+        answer: 2,
+        explain: 'Ofcom requires an EMF compliance record whenever a station transmits at an average power exceeding 10 Watts EIRP (or 6.1 Watts ERP) in areas accessible to the general public.'
+      },
+      {
+        level: 'Operating Procedure',
+        q: 'In Morse code (CW), what does the prosign "KN" at the end of an over tell other operators on frequency?',
+        options: [
+          'Any station on frequency is invited to call',
+          'End of all transmissions, closing station',
+          'Over to the specific named station only',
+          'Please send more slowly (QRS)'
+        ],
+        answer: 2,
+        explain: '"K" invites any station to transmit, whereas "KN" (with the bar over both letters) means "go ahead, named station only" to discourage breakers during an active QSO.'
+      },
+      {
+        level: 'Intermediate Band Limits',
+        q: 'Which HF band is permitted for UK Full licence holders (100 W / 200 W EIRP on spot channels) but NOT permitted for Foundation or Intermediate licensees?',
+        options: ['30 metres (10.1 MHz)', '60 metres (5 MHz)', '17 metres (18.1 MHz)', '4 metres (70 MHz)'],
+        answer: 1,
+        explain: 'The 5 MHz (60m) spot channels are available only to UK Full licence holders.'
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = 0;
+    let currentChoice = null;
+
+    function renderQuiz() {
+      const card = document.getElementById('quiz-card');
+      document.getElementById('quiz-score').textContent = `${quizScore} / ${quizAnswered}`;
+
+      if (quizIdx >= QUIZ_QUESTIONS.length) {
+        const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+        card.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold uppercase tracking-wider">Session Complete</span>
+            <h3 class="text-2xl font-extrabold text-slate-900">Final Score: ${quizScore} out of ${QUIZ_QUESTIONS.length} (${pct}%)</h3>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">
+              ${pct >= 80 ? 'Great operating knowledge! You are well prepared for UK on-air procedures and syllabus questions.' : 'Good practice run! Review the explanations and try another pass to sharpen your Ofcom and RSGB band plan recall.'}
+            </p>
+            <button type="button" onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-amber-400 font-bold text-sm hover:bg-slate-800 transition-all">
+              Try Quiz Again
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = QUIZ_QUESTIONS[quizIdx];
+      const optionsHtml = item.options.map((opt, idx) => {
+        let btnStyle = 'border-slate-200 bg-slate-50 hover:border-slate-400 text-slate-800';
+        if (currentChoice !== null) {
+          if (idx === item.answer) {
+            btnStyle = 'border-emerald-600 bg-emerald-50 text-emerald-950 font-bold';
+          } else if (idx === currentChoice) {
+            btnStyle = 'border-rose-600 bg-rose-50 text-rose-950';
+          } else {
+            btnStyle = 'border-slate-200 bg-slate-50 opacity-60 text-slate-600';
+          }
+        }
+        return `
+          <button type="button" onclick="selectQuizOption(${idx})" ${currentChoice !== null ? 'disabled' : ''}
+            class="w-full text-left px-4 py-3.5 rounded-xl border-2 text-sm transition-all flex items-center gap-3 ${btnStyle}">
+            <span class="w-6 h-6 rounded-full bg-white border border-slate-300 flex items-center justify-center font-mono text-xs font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackHtml = currentChoice !== null ? `
+        <div class="p-4 rounded-xl border-l-4 ${currentChoice === item.answer ? 'bg-emerald-50 border-emerald-600 text-emerald-950' : 'bg-amber-50 border-amber-500 text-amber-950'} text-xs sm:text-sm leading-relaxed">
+          <strong>${currentChoice === item.answer ? 'Correct!' : 'Not quite:'}</strong> ${item.explain}
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-amber-400 font-bold text-sm hover:bg-slate-800 transition-all">
+            ${quizIdx + 1 < QUIZ_QUESTIONS.length ? 'Next Question →' : 'See Final Score'}
+          </button>
+        </div>
+      ` : '';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">${item.level}</span>
+          <span>Question ${quizIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${item.q}</h3>
+        <div class="space-y-2.5">${optionsHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function selectQuizOption(idx) {
+      if (currentChoice !== null) return;
+      currentChoice = idx;
+      quizAnswered++;
+      if (idx === QUIZ_QUESTIONS[quizIdx].answer) {
+        quizScore++;
+      }
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      quizIdx++;
+      currentChoice = null;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = 0;
+      currentChoice = null;
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 4. TAB 4: UK COAX LOSS & ERP / EIRP CALCULATOR
+    // =========================================================================
+    // Loss in dB per 100m at reference frequencies (approx manufacturer specs)
+    const COAX_DATA = {
+      rg58:      { name: 'RG-58',       k1: 1.50, k2: 0.25 },
+      rg213:     { name: 'RG-213',      k1: 0.65, k2: 0.12 },
+      westflex:  { name: 'Westflex 103',k1: 0.42, k2: 0.08 },
+      hyperflex: { name: 'Hyperflex 5', k1: 0.78, k2: 0.10 },
+      lmr400:    { name: 'LMR-400',     k1: 0.38, k2: 0.06 }
+    };
+
+    function updateCoax() {
+      const typeKey = document.getElementById('coax-type').value;
+      const freqMHz = parseFloat(document.getElementById('coax-freq').value) || 14.2;
+      const lengthM = Math.max(0.1, parseFloat(document.getElementById('coax-len').value) || 20);
+      const txWatts = Math.max(0.01, parseFloat(document.getElementById('coax-pwr').value) || 25);
+      const gainDbi = parseFloat(document.getElementById('coax-gain').value) || 0;
+
+      const cable = COAX_DATA[typeKey];
+      // Standard coax attenuation model: alpha(dB/100m) = k1*sqrt(f_MHz) + k2*(f_MHz/100)
+      const lossPer100m = cable.k1 * Math.sqrt(freqMHz) + cable.k2 * (freqMHz / 100);
+      const totalLossDb = lossPer100m * (lengthM / 100);
+
+      const efficiency = Math.pow(10, -totalLossDb / 10);
+      const antWatts = txWatts * efficiency;
+      const lostWatts = txWatts - antWatts;
+
+      const gainLinear = Math.pow(10, gainDbi / 10);
+      const eirpWatts = antWatts * gainLinear;
+      const erpWatts = eirpWatts / 1.64;
+
+      document.getElementById('coax-loss-db').textContent = `${totalLossDb.toFixed(2)} dB`;
+      document.getElementById('coax-eff-pct').textContent = `${Math.round(efficiency * 100)}% power reaches antenna`;
+      document.getElementById('coax-ant-watts').textContent = `${antWatts.toFixed(1)} W`;
+      document.getElementById('coax-lost-watts').textContent = `${lostWatts.toFixed(1)} W dissipated in coax`;
+      document.getElementById('coax-eirp').textContent = `${eirpWatts.toFixed(1)} W`;
+      document.getElementById('coax-erp').textContent = `${erpWatts.toFixed(1)} W`;
+
+      const banner = document.getElementById('coax-emf-banner');
+      if (eirpWatts > 10) {
+        banner.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-300 text-amber-950 text-xs sm:text-sm leading-relaxed';
+        banner.innerHTML = `<strong>Ofcom EMF Assessment Required (Peak &gt; 10 W EIRP):</strong> At ${eirpWatts.toFixed(1)} W peak EIRP, remember that SSB voice (~20% avg factor) or CW (~40% avg factor) reduces your 6-minute average EIRP. Check compliance using the RSGB/Ofcom EMF calculator.`;
+      } else {
+        banner.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-300 text-emerald-950 text-xs sm:text-sm leading-relaxed';
+        banner.innerHTML = `<strong>Below 10 W EIRP Threshold:</strong> Even at 100% carrier duty cycle, your EIRP (${eirpWatts.toFixed(1)} W) is at or below 10 W EIRP, so a formal Ofcom EMF record is not required.`;
+      }
+    }
+
+    // =========================================================================
+    // 5. TAB 5: MAIDENHEAD GRID SQUARE & BEARING FINDER
+    // =========================================================================
+    function latLonToGrid(lat, lon) {
+      const adjLon = Math.max(-180, Math.min(179.9999, lon)) + 180;
+      const adjLat = Math.max(-90, Math.min(89.9999, lat)) + 90;
+
+      const fLon = String.fromCharCode(65 + Math.floor(adjLon / 20));
+      const fLat = String.fromCharCode(65 + Math.floor(adjLat / 10));
+
+      const sLon = Math.floor((adjLon % 20) / 2);
+      const sLat = Math.floor(adjLat % 10);
+
+      const subLon = String.fromCharCode(97 + Math.floor(((adjLon % 2) / 2) * 24));
+      const subLat = String.fromCharCode(97 + Math.floor((adjLat % 1) * 24));
+
+      return `${fLon}${fLat}${sLon}${sLat}${subLon}${subLat}`;
+    }
+
+    function gridToLatLon(grid) {
+      const g = grid.trim().toUpperCase();
+      if (!/^[A-R]{2}[0-9]{2}([A-X]{2})?$/.test(g)) return null;
+
+      let lon = (g.charCodeAt(0) - 65) * 20 - 180 + parseInt(g[2], 10) * 2;
+      let lat = (g.charCodeAt(1) - 65) * 10 - 90 + parseInt(g[3], 10) * 1;
+
+      if (g.length === 6) {
+        lon += (g.charCodeAt(4) - 65 + 0.5) * (2 / 24);
+        lat += (g.charCodeAt(5) - 65 + 0.5) * (1 / 24);
+      } else {
+        lon += 1.0;
+        lat += 0.5;
+      }
+      return { lat, lon };
+    }
+
+    function applyUkCityPreset() {
+      const val = document.getElementById('uk-city-preset').value.split(',');
+      document.getElementById('my-lat').value = val[0];
+      document.getElementById('my-lon').value = val[1];
+      updateGridAndBearing();
+    }
+
+    function setTargetGrid(g) {
+      document.getElementById('target-grid').value = g;
+      updateGridAndBearing();
+    }
+
+    function updateGridAndBearing() {
+      const lat1 = parseFloat(document.getElementById('my-lat').value) || 52.388;
+      const lon1 = parseFloat(document.getElementById('my-lon').value) || -2.249;
+      const myGrid = latLonToGrid(lat1, lon1);
+
+      document.getElementById('my-grid-display').textContent = myGrid;
+      document.getElementById('my-grid-sub').textContent = `Field: ${myGrid.slice(0,2)} • Square: ${myGrid.slice(0,4)} • Subsquare: ${myGrid}`;
+
+      const targetCoords = gridToLatLon(document.getElementById('target-grid').value || '');
+      if (!targetCoords) {
+        document.getElementById('bearing-sp').textContent = '—';
+        document.getElementById('bearing-lp').textContent = 'Enter 4 or 6 char grid';
+        document.getElementById('dist-km').textContent = '—';
+        document.getElementById('dist-mi').textContent = '—';
+        return;
+      }
+
+      const toRad = d => d * Math.PI / 180;
+      const toDeg = r => r * 180 / Math.PI;
+      const R = 6371; // Earth radius km
+
+      const dLat = toRad(targetCoords.lat - lat1);
+      const dLon = toRad(targetCoords.lon - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(targetCoords.lat)) * Math.sin(dLon / 2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const distKm = R * c;
+      const distMi = distKm * 0.621371;
+
+      const y = Math.sin(dLon) * Math.cos(toRad(targetCoords.lat));
+      const x = Math.cos(toRad(lat1)) * Math.sin(toRad(targetCoords.lat)) -
+                Math.sin(toRad(lat1)) * Math.cos(toRad(targetCoords.lat)) * Math.cos(dLon);
+      const spBearing = (Math.round(toDeg(Math.atan2(y, x))) + 360) % 360;
+      const lpBearing = (spBearing + 180) % 360;
+
+      document.getElementById('bearing-sp').textContent = `${spBearing.toString().padStart(3, '0')}°`;
+      document.getElementById('bearing-lp').textContent = `Long Path: ${lpBearing.toString().padStart(3, '0')}°`;
+      document.getElementById('dist-km').textContent = `${Math.round(distKm).toLocaleString()} km`;
+      document.getElementById('dist-mi').textContent = `${Math.round(distMi).toLocaleString()} miles`;
+    }
+
+    // =========================================================================
+    // 6. TAB 6: ANTENNA & BATTERY CALCULATOR
     // =========================================================================
     const BANDS = [
-      { label: '80m', freq: 3.60 },
-      { label: '40m', freq: 7.10 },
-      { label: '30m', freq: 10.12 },
-      { label: '20m', freq: 14.20 },
-      { label: '17m', freq: 18.13 },
-      { label: '15m', freq: 21.20 },
-      { label: '10m', freq: 28.40 },
-      { label: '6m',  freq: 50.20 },
-      { label: '2m',  freq: 145.50 },
-      { label: '70cm', freq: 433.50 }
+      { label: '80m', freq: 3.60 }, { label: '40m', freq: 7.10 },
+      { label: '30m', freq: 10.12 }, { label: '20m', freq: 14.20 },
+      { label: '17m', freq: 18.13 }, { label: '15m', freq: 21.20 },
+      { label: '10m', freq: 28.40 }, { label: '6m',  freq: 50.20 },
+      { label: '2m',  freq: 145.50 }, { label: '70cm', freq: 433.50 }
     ];
 
     const RIG_PRESETS = [
@@ -384,46 +1162,35 @@
       { id: 'custom', name: 'Custom',      sub: 'Manual',  tx: null, rx: null }
     ];
 
-    let antennaType = 'dipole'; // 'dipole' or 'vertical'
-    let unitSystem = 'metric';  // 'metric' or 'imperial'
+    let antennaType = 'dipole';
+    let unitSystem = 'metric';
     let activePresetId = 'ic705';
 
-    // =========================================================================
-    // TAB SWITCHING
-    // =========================================================================
-    function switchTab(tab) {
-      const antennaPanel = document.getElementById('panel-antenna');
-      const batteryPanel = document.getElementById('panel-battery');
-      const tabAntenna = document.getElementById('tab-antenna');
-      const tabBattery = document.getElementById('tab-battery');
-
-      if (tab === 'antenna') {
-        antennaPanel.classList.remove('hidden');
-        batteryPanel.classList.add('hidden');
-        tabAntenna.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm';
-        tabBattery.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white';
+    function switchSubField(mode) {
+      const antP = document.getElementById('subpanel-antenna');
+      const batP = document.getElementById('subpanel-battery');
+      const btnA = document.getElementById('sub-antenna');
+      const btnB = document.getElementById('sub-battery');
+      if (mode === 'antenna') {
+        antP.classList.remove('hidden');
+        batP.classList.add('hidden');
+        btnA.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-900 text-amber-400';
+        btnB.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
       } else {
-        antennaPanel.classList.add('hidden');
-        batteryPanel.classList.remove('hidden');
-        tabBattery.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm';
-        tabAntenna.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white';
+        antP.classList.add('hidden');
+        batP.classList.remove('hidden');
+        btnB.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-slate-900 text-amber-400';
+        btnA.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
       }
     }
 
-    // =========================================================================
-    // ANTENNA LENGTH CALCULATOR
-    // =========================================================================
     function renderBandButtons(activeFreq) {
-      const container = document.getElementById('band-buttons');
-      container.innerHTML = BANDS.map(b => {
+      document.getElementById('band-buttons').innerHTML = BANDS.map(b => {
         const isActive = Math.abs(activeFreq - b.freq) < 0.01;
         const classes = isActive
           ? 'bg-slate-900 text-amber-400 border-slate-900'
           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400';
-        return `<button type="button" onclick="selectBand(${b.freq})"
-          class="px-1.5 py-2 rounded-lg border text-xs font-bold transition-all ${classes}">
-          ${b.label}
-        </button>`;
+        return `<button type="button" onclick="selectBand(${b.freq})" class="px-1.5 py-2 rounded-lg border text-xs font-bold transition-all ${classes}">${b.label}</button>`;
       }).join('');
     }
 
@@ -436,7 +1203,6 @@
       antennaType = type;
       const btnDipole = document.getElementById('type-dipole');
       const btnVertical = document.getElementById('type-vertical');
-
       if (type === 'dipole') {
         btnDipole.className = 'px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-all border-teal-600 bg-teal-50 text-teal-900';
         btnVertical.className = 'px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-all border-slate-200 bg-white text-slate-600 hover:border-slate-300';
@@ -463,18 +1229,14 @@
 
     function formatLength(meters) {
       if (unitSystem === 'metric') {
-        if (meters < 1) {
-          return { main: `${(meters * 100).toFixed(1)} cm`, sub: `${meters.toFixed(3)} m` };
-        }
-        return { main: `${meters.toFixed(2)} m`, sub: `${(meters * 100).toFixed(1)} cm` };
+        return meters < 1
+          ? { main: `${(meters * 100).toFixed(1)} cm`, sub: `${meters.toFixed(3)} m` }
+          : { main: `${meters.toFixed(2)} m`, sub: `${(meters * 100).toFixed(1)} cm` };
       } else {
         const totalInches = meters * 39.3700787;
         const feet = Math.floor(totalInches / 12);
         const inches = (totalInches % 12).toFixed(1);
-        return {
-          main: `${feet}' ${inches}"`,
-          sub: `${(meters * 3.28084).toFixed(2)} ft (${totalInches.toFixed(1)} in)`
-        };
+        return { main: `${feet}' ${inches}"`, sub: `${(meters * 3.28084).toFixed(2)} ft` };
       }
     }
 
@@ -485,132 +1247,86 @@
       document.getElementById('vf-display').textContent = vf.toFixed(2);
       renderBandButtons(freq);
 
-      // Speed of light approx 299.792458 MHz*m
       const fullWaveMeters = 299.792458 / freq;
       const halfWaveMeters = (fullWaveMeters / 2) * vf;
       const quarterWaveMeters = (fullWaveMeters / 4) * vf;
-      // Radials slightly longer (~5% over vertical radiator)
       const radialMeters = quarterWaveMeters * 1.05;
-
-      const primaryLabel = document.getElementById('primary-label');
-      const primaryValue = document.getElementById('primary-value');
-      const primarySub = document.getElementById('primary-sub');
-      const secondaryLabel = document.getElementById('secondary-label');
-      const secondaryValue = document.getElementById('secondary-value');
-      const secondarySub = document.getElementById('secondary-sub');
-      const badge = document.getElementById('diagram-badge');
 
       if (antennaType === 'dipole') {
         const totalFmt = formatLength(halfWaveMeters);
         const legFmt = formatLength(halfWaveMeters / 2);
-
-        primaryLabel.textContent = 'Total Dipole Length (λ/2)';
-        primaryValue.textContent = totalFmt.main;
-        primarySub.textContent = totalFmt.sub;
-
-        secondaryLabel.textContent = 'Length Per Leg (×2)';
-        secondaryValue.textContent = legFmt.main;
-        secondarySub.textContent = `${legFmt.sub} each side`;
-
-        badge.textContent = `λ/2 Dipole @ ${freq.toFixed(2)} MHz`;
+        document.getElementById('primary-label').textContent = 'Total Dipole Length (λ/2)';
+        document.getElementById('primary-value').textContent = totalFmt.main;
+        document.getElementById('primary-sub').textContent = totalFmt.sub;
+        document.getElementById('secondary-label').textContent = 'Length Per Leg (×2)';
+        document.getElementById('secondary-value').textContent = legFmt.main;
+        document.getElementById('secondary-sub').textContent = `${legFmt.sub} each side`;
+        document.getElementById('diagram-badge').textContent = `λ/2 Dipole @ ${freq.toFixed(2)} MHz`;
         renderDipoleSVG(totalFmt.main, legFmt.main);
       } else {
         const vertFmt = formatLength(quarterWaveMeters);
         const radFmt = formatLength(radialMeters);
-
-        primaryLabel.textContent = 'Vertical Element (λ/4)';
-        primaryValue.textContent = vertFmt.main;
-        primarySub.textContent = vertFmt.sub;
-
-        secondaryLabel.textContent = 'Suggested Radial Length';
-        secondaryValue.textContent = radFmt.main;
-        secondarySub.textContent = `${radFmt.sub} (use 4+ radials)`;
-
-        badge.textContent = `λ/4 Vertical @ ${freq.toFixed(2)} MHz`;
+        document.getElementById('primary-label').textContent = 'Vertical Element (λ/4)';
+        document.getElementById('primary-value').textContent = vertFmt.main;
+        document.getElementById('primary-sub').textContent = vertFmt.sub;
+        document.getElementById('secondary-label').textContent = 'Suggested Radial Length';
+        document.getElementById('secondary-value').textContent = radFmt.main;
+        document.getElementById('secondary-sub').textContent = `${radFmt.sub} (4+ radials)`;
+        document.getElementById('diagram-badge').textContent = `λ/4 Vertical @ ${freq.toFixed(2)} MHz`;
         renderVerticalSVG(vertFmt.main, radFmt.main);
       }
     }
 
     function renderDipoleSVG(totalStr, legStr) {
-      const svg = document.getElementById('antenna-svg');
-      svg.innerHTML = `
-        <!-- Total Dimension Bracket -->
+      document.getElementById('antenna-svg').innerHTML = `
         <line x1="60" y1="36" x2="540" y2="36" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
         <line x1="60" y1="28" x2="60" y2="44" stroke="#64748b" stroke-width="1.5"/>
         <line x1="540" y1="28" x2="540" y2="44" stroke="#64748b" stroke-width="1.5"/>
         <rect x="215" y="21" width="170" height="28" rx="6" fill="#0f172a"/>
         <text x="300" y="40" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Total: ${totalStr}</text>
-
-        <!-- End Insulators -->
         <circle cx="52" cy="100" r="8" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
         <circle cx="548" cy="100" r="8" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
-
-        <!-- Left & Right Dipole Legs -->
         <line x1="60" y1="100" x2="285" y2="100" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
         <line x1="315" y1="100" x2="540" y2="100" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
-
-        <!-- Center Feedpoint / Balun Box -->
         <rect x="285" y="88" width="30" height="24" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
         <text x="300" y="104" text-anchor="middle" fill="#f59e0b" font-family="Inter, sans-serif" font-size="8" font-weight="700">FEED</text>
-
-        <!-- Coax Feedline going down -->
         <line x1="300" y1="112" x2="300" y2="205" stroke="#334155" stroke-width="3.5"/>
         <text x="312" y="185" fill="#475569" font-family="Inter, sans-serif" font-size="11" font-weight="600">50Ω Coax to Rig</text>
-
-        <!-- Leg Labels -->
         <rect x="115" y="114" width="115" height="24" rx="5" fill="#f0fdfa" stroke="#99f6e4"/>
         <text x="172.5" y="130" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${legStr}</text>
-
         <rect x="370" y="114" width="115" height="24" rx="5" fill="#f0fdfa" stroke="#99f6e4"/>
         <text x="427.5" y="130" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${legStr}</text>
       `;
     }
 
     function renderVerticalSVG(vertStr, radStr) {
-      const svg = document.getElementById('antenna-svg');
-      svg.innerHTML = `
-        <!-- Vertical Radiator -->
+      document.getElementById('antenna-svg').innerHTML = `
         <line x1="300" y1="24" x2="300" y2="150" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
         <circle cx="300" cy="20" r="5" fill="#f59e0b"/>
-
-        <!-- Vertical Dimension Bracket -->
         <line x1="255" y1="24" x2="255" y2="150" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
         <line x1="247" y1="24" x2="263" y2="24" stroke="#64748b" stroke-width="1.5"/>
         <line x1="247" y1="150" x2="263" y2="150" stroke="#64748b" stroke-width="1.5"/>
         <rect x="122" y="72" width="122" height="28" rx="6" fill="#0f172a"/>
         <text x="183" y="90" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${vertStr}</text>
-
-        <!-- Sloped Radials -->
         <line x1="292" y1="155" x2="115" y2="195" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
         <line x1="308" y1="155" x2="485" y2="195" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
         <line x1="295" y1="158" x2="180" y2="205" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
         <line x1="305" y1="158" x2="420" y2="205" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
-
-        <!-- Feedpoint Box -->
         <rect x="285" y="144" width="30" height="22" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
         <text x="300" y="158" text-anchor="middle" fill="#f59e0b" font-family="Inter, sans-serif" font-size="8" font-weight="700">FEED</text>
-
-        <!-- Coax Line -->
         <line x1="300" y1="166" x2="300" y2="212" stroke="#334155" stroke-width="3.5"/>
-
-        <!-- Radial Label -->
         <rect x="360" y="138" width="150" height="26" rx="5" fill="#f0fdfa" stroke="#99f6e4"/>
         <text x="435" y="155" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Radials: ${radStr}</text>
       `;
     }
 
-    // =========================================================================
-    // PORTABLE BATTERY RUNTIME ESTIMATOR
-    // =========================================================================
     function renderRigPresets() {
-      const container = document.getElementById('rig-presets');
-      container.innerHTML = RIG_PRESETS.map(r => {
+      document.getElementById('rig-presets').innerHTML = RIG_PRESETS.map(r => {
         const isActive = activePresetId === r.id;
         const classes = isActive
           ? 'border-amber-500 bg-amber-50 text-slate-900 ring-1 ring-amber-500'
           : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300';
-        return `<button type="button" onclick="selectRigPreset('${r.id}')"
-          class="text-left px-3 py-2 rounded-xl border-2 transition-all ${classes}">
+        return `<button type="button" onclick="selectRigPreset('${r.id}')" class="text-left px-3 py-2 rounded-xl border-2 transition-all ${classes}">
           <div class="text-xs font-bold leading-tight">${r.name}</div>
           <div class="text-[11px] text-slate-500 font-medium">${r.sub}</div>
         </button>`;
@@ -620,7 +1336,7 @@
     function selectRigPreset(id) {
       activePresetId = id;
       const preset = RIG_PRESETS.find(r => r.id === id);
-      if (preset && preset.tx !== null && preset.rx !== null) {
+      if (preset && preset.tx !== null) {
         document.getElementById('tx-amps').value = preset.tx;
         document.getElementById('rx-amps').value = preset.rx;
       }
@@ -635,8 +1351,7 @@
     }
 
     function updateBattery() {
-      const rawAh = parseFloat(document.getElementById('bat-ah').value);
-      const nomAh = (!isNaN(rawAh) && rawAh > 0) ? rawAh : 12;
+      const nomAh = Math.max(0.5, parseFloat(document.getElementById('bat-ah').value) || 12);
       const usableFactor = parseFloat(document.getElementById('bat-chem').value);
       const txAmps = parseFloat(document.getElementById('tx-amps').value);
       const rxAmps = parseFloat(document.getElementById('rx-amps').value);
@@ -645,12 +1360,10 @@
       const txFraction = dutyPct / 100;
       const rxFraction = 1 - txFraction;
 
-      // Update slider badges
       document.getElementById('tx-amps-display').textContent = `${txAmps.toFixed(1)} A`;
       document.getElementById('rx-amps-display').textContent = `${rxAmps.toFixed(2)} A`;
       document.getElementById('duty-display').textContent = `${dutyPct}% TX / ${100 - dutyPct}% RX`;
 
-      // Compute energy averages
       const usableAh = nomAh * usableFactor;
       const avgTx = txAmps * txFraction;
       const avgRx = rxAmps * rxFraction;
@@ -662,11 +1375,9 @@
       const displayHours = mins === 60 ? wholeHours + 1 : wholeHours;
       const displayMins = mins === 60 ? 0 : mins;
 
-      // Power split percentages
       const txSharePct = avgTotal > 0 ? Math.round((avgTx / avgTotal) * 100) : 0;
       const rxSharePct = 100 - txSharePct;
 
-      // Update DOM outputs
       document.getElementById('runtime-display').textContent = `${displayHours}h ${displayMins.toString().padStart(2, '0')}m`;
       document.getElementById('avg-amps-display').textContent = `${avgTotal.toFixed(2)} A`;
       document.getElementById('usable-ah-display').textContent = `${usableAh.toFixed(1)} Ah`;
@@ -683,8 +1394,13 @@
       document.getElementById('split-rx-text').textContent = `${avgRx.toFixed(2)} A avg (${rxSharePct}%)`;
     }
 
-    // Initialize both calculators on load
+    // Initialize all modules on page load
     window.addEventListener('DOMContentLoaded', () => {
+      renderPrintables();
+      decodeCallsign();
+      renderQuiz();
+      updateCoax();
+      updateGridAndBearing();
       updateAntenna();
       renderRigPresets();
       updateBattery();
